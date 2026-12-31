@@ -1,150 +1,118 @@
 
 
-# AWS Resource Tracker Using Bash & AWS CLI
+# AWS Resource Tracker
 
-A Linux Bash scripting project that automates AWS resource inventory collection using the AWS Command Line Interface (AWS CLI).
+A Bash scripting project to monitor and retrieve AWS resource information using AWS CLI on Ubuntu Linux.
 
-The script collects information about AWS S3 buckets, EC2 instances, IAM users, and Lambda functions and displays the results in the terminal.
+## About the Project
 
-## Project Overview
+AWS Resource Tracker is a simple automation project developed using Bash scripting and AWS CLI.
 
-Cloud infrastructure engineers regularly need to monitor and inspect resources deployed in AWS accounts.
+It collects information about different AWS resources through a single shell script instead of running individual AWS commands manually.
 
-This project simplifies that process by combining multiple AWS CLI commands into a single Bash automation script.
+## AWS Services Covered
 
-Instead of executing individual commands manually, users can run one script to retrieve information about multiple AWS services.
-
-## Objectives
-
-- Automate AWS resource inventory collection.
-- Practice Linux Bash scripting.
-- Work with AWS CLI commands.
-- Understand AWS authentication and IAM permissions.
-- Collect information from multiple AWS services.
-- Simplify repetitive infrastructure inspection tasks.
-
-## Architecture
-
-```text
-             Ubuntu Linux
-                  |
-                  |
-          Bash Automation
-          resource_tracker.sh
-                  |
-                  |
-               AWS CLI
-                  |
-                  |
-          AWS Authentication
-                  |
-                  |
-             AWS Account
-                  |
-       +----------+----------+
-       |          |          |
-      S3         EC2        IAM
-                             
-                  |
-                Lambda
-                  |
-                  |
-         Resource Information
-                  |
-                  |
-          Terminal Output
-```
+- Amazon S3 – List S3 buckets.
+- Amazon EC2 – Retrieve EC2 instance details.
+- AWS IAM – List IAM users.
+- AWS Lambda – List Lambda functions.
 
 ## Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| Ubuntu Linux | Operating system |
-| Bash | Automation scripting |
-| AWS CLI v2 | AWS resource management |
-| Amazon S3 | Bucket inventory |
-| Amazon EC2 | Instance inventory |
-| AWS IAM | User inventory |
-| AWS Lambda | Function inventory |
-| Git | Version control |
-| GitHub | Project hosting |
+- Ubuntu Linux
+- Bash Scripting
+- AWS CLI
+- Amazon Web Services
+- Git and GitHub
 
-## AWS Services and Commands
+## Project Structure
 
-| AWS Service | AWS CLI Command |
-|---|---|
-| Amazon S3 | `aws s3 ls` |
-| Amazon EC2 | `aws ec2 describe-instances` |
-| AWS IAM | `aws iam list-users` |
-| AWS Lambda | `aws lambda list-functions` |
+```text
+aws-resource-tracker/
+│
+├── README.md
+└── resource_tracker.sh
+```
 
-## Prerequisites
+## Installation
 
-- Ubuntu Linux or an Ubuntu EC2 instance.
-- AWS CLI version 2.
-- Valid AWS credentials or an attached IAM role.
-- Required AWS IAM read permissions.
-- Internet connectivity.
-
-## Installation and Configuration
-
-### 1. Update Ubuntu packages
+### Step 1: Update Ubuntu
 
 ```bash
 sudo apt update
 ```
 
-### 2. Install required packages
+### Step 2: Install required packages
 
 ```bash
 sudo apt install curl unzip -y
 ```
 
-### 3. Download AWS CLI v2
+### Step 3: Download AWS CLI
 
 ```bash
 curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
 ```
 
-### 4. Extract the installer
+### Step 4: Extract the downloaded file
 
 ```bash
 unzip awscliv2.zip
 ```
 
-### 5. Install AWS CLI
+### Step 5: Install AWS CLI
 
 ```bash
 sudo ./aws/install
 ```
 
-### 6. Verify installation
+### Step 6: Verify AWS CLI installation
 
 ```bash
 aws --version
 ```
 
-### 7. Verify AWS authentication
+## AWS Configuration
+
+Configure AWS CLI:
+
+```bash
+aws configure
+```
+
+Verify AWS authentication:
 
 ```bash
 aws sts get-caller-identity
 ```
 
-Use an attached IAM role on EC2 where possible, instead of storing long-lived access keys.
+## AWS CLI Commands Used
 
-## Project Setup
-
-Clone the repository:
+### 1. List S3 Buckets
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/aws-resource-tracker.git
+aws s3 ls
 ```
 
-Navigate into the project:
+### 2. List EC2 Instances
 
 ```bash
-cd aws-resource-tracker
+aws ec2 describe-instances
 ```
+
+### 3. List IAM Users
+
+```bash
+aws iam list-users
+```
+
+### 4. List Lambda Functions
+
+```bash
+aws lambda list-functions
+```
+
+## Running the Project
 
 Give execution permission:
 
@@ -158,79 +126,56 @@ Execute the script:
 ./resource_tracker.sh
 ```
 
-## Script Functionality
-
-The script performs the following operations:
-
-1. Checks whether AWS CLI is installed.
-2. Validates AWS authentication.
-3. Lists available S3 buckets.
-4. Retrieves EC2 instance information.
-5. Lists IAM users.
-6. Retrieves Lambda function information.
-7. Displays execution status.
-
-## AWS IAM Permissions
-
-The executing IAM identity requires these permissions:
+## Sample Output
 
 ```text
-sts:GetCallerIdentity
-s3:ListAllMyBuckets
-ec2:DescribeInstances
-iam:ListUsers
-lambda:ListFunctions
+======================================
+       AWS RESOURCE TRACKER
+======================================
+
+Checking AWS authentication...
+
+========== S3 BUCKETS ==========
+2026-12-20 10:30:00 example-bucket
+
+========== EC2 INSTANCES ==========
+InstanceId       InstanceType    State
+i-xxxxxxxx       t2.micro        running
+
+========== IAM USERS ==========
+UserName
+admin-user
+
+========== LAMBDA FUNCTIONS ==========
+FunctionName
+example-function
+
+======================================
+ RESOURCE TRACKING COMPLETED
+======================================
 ```
 
-Use least-privilege permissions and avoid using the AWS root account.
-
-## Generate Resource Reports
-
-Create a reports directory:
-
-```bash
-mkdir -p reports
-```
-
-Execute the script and save its output:
-
-```bash
-./resource_tracker.sh 2>&1 | tee "reports/report-$(date +%Y%m%d-%H%M%S).txt"
-```
-
-The generated report contains the output from the script execution.
-
-## Important Notes
-
-- EC2 and Lambda inventory is region-specific.
-- S3 bucket listing and IAM user listing are account-level operations.
-- Some resources may not be visible without appropriate IAM permissions.
-- Never hardcode AWS credentials in the script.
-- Never commit private keys or AWS secret keys to GitHub.
-- Generated reports may contain infrastructure information; review them before publishing.
-
-## Future Enhancements
-
-- CSV and JSON report generation.
-- EC2 instance state summaries.
-- EBS volume inventory.
-- RDS resource inventory.
-- Multi-region resource collection.
-- CloudWatch monitoring integration.
-- Scheduled execution using Linux cron.
-- Automated resource reporting.
+*Sample output is illustrative.*
 
 ## Learning Outcomes
 
-This project provides practical experience with:
+- Understanding Linux commands.
+- Writing and executing Bash scripts.
+- Installing and configuring AWS CLI.
+- Working with AWS services.
+- Automating repetitive cloud operations.
+- Understanding AWS resource management.
 
-- Linux administration.
-- Bash scripting.
-- AWS CLI installation and configuration.
-- AWS resource inventory.
-- IAM permissions and authentication.
-- Cloud infrastructure automation.
-- Git and GitHub workflows.
+## Future Improvements
 
+- Generate CSV reports.
+- Add EC2 instance status monitoring.
+- Add EBS volume information.
+- Add RDS database inventory.
+- Automate execution using cron jobs.
+- Support multiple AWS regions.
 
+## Author
+
+Cloud and Infrastructure Engineering Enthusiast
 
