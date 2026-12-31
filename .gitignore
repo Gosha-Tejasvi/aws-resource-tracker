@@ -1,0 +1,19 @@
+
+# AWS credentials and secrets
+.env
+.env.*
+credentials
+*.pem
+*.key
+
+# Generated reports
+reports/*
+!reports/.gitkeep
+
+# Temporary files
+*.log
+*.tmp
+
+# Editor directories
+.vscode/
+.idea/
