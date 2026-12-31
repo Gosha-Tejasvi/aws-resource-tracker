@@ -2,26 +2,11 @@
 #!/bin/bash
 
 # AWS Resource Tracker
-# Collect AWS resource information using AWS CLI.
+# This script displays AWS resource information.
 
 echo "======================================"
 echo "       AWS RESOURCE TRACKER"
 echo "======================================"
-
-# Verify AWS CLI installation
-if ! command -v aws >/dev/null 2>&1; then
-    echo "AWS CLI is not installed."
-    exit 1
-fi
-
-# Verify AWS authentication
-echo ""
-echo "Checking AWS authentication..."
-
-if ! aws sts get-caller-identity --output table; then
-    echo "AWS authentication failed."
-    exit 1
-fi
 
 # List S3 buckets
 echo ""
